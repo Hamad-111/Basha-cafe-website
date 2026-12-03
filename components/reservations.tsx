@@ -5,10 +5,13 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { Calendar, Clock, Users, CheckCircle, PhoneCall } from "lucide-react"
+import { Calendar, Clock, Users, CheckCircle, PhoneCall, Loader2, AlertCircle } from "lucide-react"
 
 export function Reservations() {
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submittedName, setSubmittedName] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState("")
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -19,10 +22,46 @@ export function Reservations() {
     requests: "",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitted(true)
-    setTimeout(() => setIsSubmitted(false), 6000)
+    setIsSubmitting(true)
+    setErrorMessage("")
+
+    try {
+      const response = await fetch("/api/reservation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json().catch(() => ({}))
+
+      if (!response.ok) {
+        setErrorMessage(
+          data.error || "Unable to send your reservation. Please call or WhatsApp +92 324 4684895."
+        )
+        return
+      }
+
+      setSubmittedName(formData.name)
+      setIsSubmitted(true)
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        date: "",
+        time: "",
+        guests: "",
+        requests: "",
+      })
+      setTimeout(() => setIsSubmitted(false), 6000)
+    } catch {
+      setErrorMessage("Network error. Please check your connection or call +92 324 4684895.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -96,7 +135,7 @@ export function Reservations() {
                 <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
                 <h3 className="text-2xl font-serif text-foreground mb-2">Reservation Request Received!</h3>
                 <p className="text-muted-foreground text-sm max-w-sm mx-auto">
-                  Thank you, {formData.name || "Guest"}. Our concierge will contact you via WhatsApp/phone to confirm your table.
+                  Thank you, {submittedName || "Guest"}. Your booking details have been sent to our team, and our concierge will contact you via WhatsApp/phone to confirm your table.
                 </p>
               </div>
             ) : (
@@ -201,12 +240,30 @@ export function Reservations() {
                   />
                 </div>
 
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-destructive/15 border border-destructive/40 text-destructive text-sm"
+                  >
+                    <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
                 <Button
                   type="submit"
                   id="submit-reservation-btn"
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-6 text-sm tracking-wider uppercase font-medium shadow-lg shadow-primary/20"
+                  disabled={isSubmitting}
+                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-6 text-sm tracking-wider uppercase font-medium shadow-lg shadow-primary/20 disabled:opacity-70"
                 >
-                  Confirm Table Reservation
+                  {isSubmitting ? (
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending Reservation...
+                    </span>
+                  ) : (
+                    "Confirm Table Reservation"
+                  )}
                 </Button>
               </form>
             )}
