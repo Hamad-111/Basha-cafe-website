@@ -118,8 +118,8 @@ export function JsonLd() {
         "employee": [
           {
             "@type": "Person",
-            "name": "Zaid Khan",
-            "jobTitle": "General Manager"
+            "name": "ESHA",
+            "jobTitle": "Co-CEO"
           }
         ],
         "sameAs": [

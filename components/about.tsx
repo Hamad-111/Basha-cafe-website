@@ -112,23 +112,23 @@ export function About() {
               </div>
             </article>
 
-            {/* Manager Card */}
+            {/* Co-CEO Card */}
             <article className="group relative bg-card border border-primary/20 rounded-2xl overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300">
               <div className="relative aspect-[3/4] w-full overflow-hidden">
                 <Image
-                  src="/manager.jpg"
-                  alt="Zaid Khan - General Manager of Basha Cafe Islamabad"
+                  src="/co-ceo.jpg"
+                  alt="ESHA - Co-CEO of Basha Cafe Islamabad"
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
               </div>
               <div className="p-8 relative">
-                <span className="text-primary text-xs font-bold tracking-widest uppercase">General Manager</span>
-                <h4 className="text-2xl font-serif font-medium text-foreground mt-2 mb-3">Zaid Khan</h4>
+                <span className="text-primary text-xs font-bold tracking-widest uppercase">Co-CEO</span>
+                <h4 className="text-2xl font-serif font-medium text-foreground mt-2 mb-3">ESHA</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  Leading daily operations, premium service standards, and culinary execution to ensure every visitor experiences peak hospitality from welcome to farewell.
+                  Co-leading Basha Cafe&apos;s brand vision, guest experience, and signature hospitality standards to ensure every visitor enjoys an unforgettable rooftop escape.
                 </p>
               </div>
             </article>
