@@ -90,7 +90,7 @@ export function About() {
             <div className="w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto" />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+          <div className="max-w-md mx-auto">
             {/* Owner Card */}
             <article className="group relative bg-card border border-primary/20 rounded-2xl overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300">
               <div className="relative aspect-[3/4] w-full overflow-hidden">
@@ -99,7 +99,7 @@ export function About() {
                   alt="Haziq Khan - Founder and Owner of Basha Cafe Islamabad"
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 448px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
               </div>
@@ -108,27 +108,6 @@ export function About() {
                 <h4 className="text-2xl font-serif font-medium text-foreground mt-2 mb-3">Haziq Khan</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   The visionary driving the philosophy of Basha Cafe, committed to providing a luxurious sanctuary, unparalleled hospitality, and memorable celebrations for Islamabad&apos;s youth and community.
-                </p>
-              </div>
-            </article>
-
-            {/* CEO Card */}
-            <article className="group relative bg-card border border-primary/20 rounded-2xl overflow-hidden shadow-xl hover:border-primary/40 transition-all duration-300">
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
-                <Image
-                  src="/ceo.jpg"
-                  alt="NIKI - CEO of Basha Cafe Islamabad"
-                  fill
-                  className="object-cover object-[25%_top] transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-              </div>
-              <div className="p-8 relative">
-                <span className="text-primary text-xs font-bold tracking-widest uppercase">CEO</span>
-                <h4 className="text-2xl font-serif font-medium text-foreground mt-2 mb-3">NIKI</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  Leading Basha Cafe&apos;s brand vision, guest experience, and signature hospitality standards to ensure every visitor enjoys an unforgettable rooftop escape.
                 </p>
               </div>
             </article>
