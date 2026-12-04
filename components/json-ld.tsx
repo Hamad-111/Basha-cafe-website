@@ -115,13 +115,6 @@ export function JsonLd() {
           "name": "Haziq Khan",
           "jobTitle": "Founder & Owner"
         },
-        "employee": [
-          {
-            "@type": "Person",
-            "name": "ESHA",
-            "jobTitle": "Co-CEO"
-          }
-        ],
         "sameAs": [
           "https://www.instagram.com/thebashacafe",
           "https://www.facebook.com/share/177v9Q2DKr/",
